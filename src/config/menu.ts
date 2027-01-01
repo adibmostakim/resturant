@@ -6,6 +6,11 @@ export type MenuCategory =
   | 'Tandoor & Breads'
   | 'Desserts & Drinks';
 
+export interface ResponsiveImage {
+  src: string; // desktop WebP (<200 KB)
+  mobileSrc: string; // phone WebP (<=640px)
+}
+
 export interface MenuItem {
   id: string;
   name: string;
@@ -17,18 +22,31 @@ export interface MenuItem {
   isSpicy?: boolean;
   spiceLevel?: 1 | 2 | 3;
   isChefSpecial?: boolean;
+  isPopular?: boolean;
   servingNote?: string;
   image?: string;
+  mobileImage?: string;
   imageAlt?: string;
 }
 
-export const MENU_IMAGES = {
-  hero: '/src/assets/images/hero_spice_feast_1798817010652.jpg',
-  diningRoom: '/src/assets/images/dining_room_heritage_1798817012443.jpg',
-  kacchi: '/src/assets/images/kacchi_biryani_special_1798817012405.jpg',
-  butterChicken: '/src/assets/images/butter_chicken_naan_1798817012316.jpg',
-  shorsheIlish: '/src/assets/images/hilsa_mustard_curry_1798817013333.jpg',
-  kebabPlatter: '/src/assets/images/kebabs_tandoori_platter_1798817012830.jpg',
+const img = (slug: string): ResponsiveImage => ({
+  src: `/src/assets/images/${slug}.webp`,
+  mobileSrc: `/src/assets/images/${slug}-sm.webp`,
+});
+
+export const SITE_IMAGES = {
+  heroFeast: img('hero-spice-feast'),
+  courtyard: img('courtyard-lanterns'),
+  diningRoom: img('dining-room'),
+  kacchi: img('kacchi-biryani'),
+  butterChicken: img('butter-chicken'),
+  shorsheIlish: img('shorshe-ilish'),
+  kebabPlatter: img('kebab-platter'),
+  kalaBhuna: img('kala-bhuna'),
+  chingriMalai: img('chingri-malai'),
+  dalMakhani: img('dal-makhani'),
+  paneerTikka: img('paneer-tikka'),
+  saffronFirni: img('saffron-firni'),
 };
 
 export const MENU_CATEGORIES: MenuCategory[] = [
@@ -42,6 +60,20 @@ export const MENU_CATEGORIES: MenuCategory[] = [
 
 export const MENU_ITEMS: MenuItem[] = [
   // Starters (5)
+  {
+    id: 'starter-paneer-tikka',
+    name: 'Charred Malai Paneer Tikka',
+    category: 'Starters',
+    price: 480,
+    description:
+      'House-pressed cottage cheese marinated in hung yogurt, cardamom, and saffron, roasted over hardwood charcoal with peppers and red onion.',
+    isVegetarian: true,
+    isPopular: true,
+    servingNote: '6 skewers',
+    image: SITE_IMAGES.paneerTikka.src,
+    mobileImage: SITE_IMAGES.paneerTikka.mobileSrc,
+    imageAlt: 'Charred Malai Paneer Tikka skewers with roasted peppers, lime, and emerald mint chutney',
+  },
   {
     id: 'starter-shingara',
     name: 'Old Dhaka Lamb Shingara',
@@ -64,16 +96,6 @@ export const MENU_ITEMS: MenuItem[] = [
     isSpicy: true,
     spiceLevel: 1,
     servingNote: '6 pieces',
-  },
-  {
-    id: 'starter-paneer-tikka',
-    name: 'Charred Malai Paneer Tikka',
-    category: 'Starters',
-    price: 480,
-    description:
-      'House-pressed cottage cheese marinated in hung yogurt, cardamom, and saffron, roasted over hardwood charcoal.',
-    isVegetarian: true,
-    servingNote: '6 skewers',
   },
   {
     id: 'starter-shami-kebab',
@@ -109,8 +131,10 @@ export const MENU_ITEMS: MenuItem[] = [
     isSpicy: true,
     spiceLevel: 2,
     isChefSpecial: true,
+    isPopular: true,
     servingNote: 'Serves 1–2',
-    image: MENU_IMAGES.kacchi,
+    image: SITE_IMAGES.kacchi.src,
+    mobileImage: SITE_IMAGES.kacchi.mobileSrc,
     imageAlt: 'Old Dhaka Mutton Kacchi Biryani in a hammered copper handi with golden potato and saffron rice',
   },
   {
@@ -167,28 +191,39 @@ export const MENU_ITEMS: MenuItem[] = [
     spiceLevel: 2,
     isChefSpecial: true,
     servingNote: '2 steaks',
-    image: MENU_IMAGES.shorsheIlish,
+    image: SITE_IMAGES.shorsheIlish.src,
+    mobileImage: SITE_IMAGES.shorsheIlish.mobileSrc,
     imageAlt: 'Traditional Bengali Shorshe Ilish fish curry in golden mustard gravy beside steamed rice',
   },
   {
     id: 'bd-kala-bhuna',
     name: 'Chattogram Beef Kala Bhuna',
+    banglaName: 'কালা ভুনা',
     category: 'Bangladeshi Classics',
     price: 760,
     description:
       'Deeply caramelized slow-braised beef seared with eighteen roasted spices, crushed garlic, and crispy dry red chilies until dark and velvety.',
     isSpicy: true,
     spiceLevel: 3,
+    isPopular: true,
     servingNote: 'Serves 2',
+    image: SITE_IMAGES.kalaBhuna.src,
+    mobileImage: SITE_IMAGES.kalaBhuna.mobileSrc,
+    imageAlt: 'Chattogram Beef Kala Bhuna in a dark cast-iron bowl with crispy shallots, red chilies, and ginger juliennes',
   },
   {
     id: 'bd-chingri-malai',
     name: 'Bagda Chingri Malai Curry',
+    banglaName: 'চিংড়ি মালাইকারি',
     category: 'Bangladeshi Classics',
     price: 920,
     description:
       'Jumbo tiger prawns simmered in sweet freshly pressed coconut milk, whole green cardamom, cinnamon bark, and golden ghee.',
+    isPopular: true,
     servingNote: 'Serves 2',
+    image: SITE_IMAGES.chingriMalai.src,
+    mobileImage: SITE_IMAGES.chingriMalai.mobileSrc,
+    imageAlt: 'Bagda Chingri Malai Curry with jumbo tiger prawns in golden saffron-coconut cream sauce',
   },
   {
     id: 'bd-bharta-platter',
@@ -222,9 +257,25 @@ export const MENU_ITEMS: MenuItem[] = [
     description:
       'Char-grilled chicken thighs folded into a silky heirloom tomato and cashew butter gravy scented with crushed kasuri methi.',
     isChefSpecial: true,
+    isPopular: true,
     servingNote: 'Serves 2',
-    image: MENU_IMAGES.butterChicken,
+    image: SITE_IMAGES.butterChicken.src,
+    mobileImage: SITE_IMAGES.butterChicken.mobileSrc,
     imageAlt: 'Creamy Butter Chicken Murgh Makhani with blistered garlic naan and mint chutney',
+  },
+  {
+    id: 'in-dal-makhani',
+    name: '24-Hour Charcoal Dal Makhani',
+    category: 'Indian Curries',
+    price: 460,
+    description:
+      'Whole black urad lentils simmered overnight over fading tandoor embers with vine tomatoes, cultured butter, and cream.',
+    isVegetarian: true,
+    isPopular: true,
+    servingNote: 'Serves 2',
+    image: SITE_IMAGES.dalMakhani.src,
+    mobileImage: SITE_IMAGES.dalMakhani.mobileSrc,
+    imageAlt: 'Rich 24-hour Charcoal Dal Makhani black lentils with butter and cream beside flaky laccha paratha',
   },
   {
     id: 'in-rogan-josh',
@@ -235,16 +286,6 @@ export const MENU_ITEMS: MenuItem[] = [
       'Tender lamb shoulder braised slowly with Kashmiri chili, dry ginger, fennel powder, and aromatic yogurt gravy.',
     isSpicy: true,
     spiceLevel: 2,
-    servingNote: 'Serves 2',
-  },
-  {
-    id: 'in-dal-makhani',
-    name: '24-Hour Charcoal Dal Makhani',
-    category: 'Indian Curries',
-    price: 460,
-    description:
-      'Whole black urad lentils simmered overnight over fading tandoor embers with vine tomatoes, cultured butter, and cream.',
-    isVegetarian: true,
     servingNote: 'Serves 2',
   },
   {
@@ -282,7 +323,8 @@ export const MENU_ITEMS: MenuItem[] = [
     spiceLevel: 2,
     isChefSpecial: true,
     servingNote: 'Serves 3–4',
-    image: MENU_IMAGES.kebabPlatter,
+    image: SITE_IMAGES.kebabPlatter.src,
+    mobileImage: SITE_IMAGES.kebabPlatter.mobileSrc,
     imageAlt: 'Charcoal-grilled kebab platter with chicken tikka, mutton seekh kebabs, lamb chops, and mint chutney',
   },
   {
@@ -321,12 +363,17 @@ export const MENU_ITEMS: MenuItem[] = [
   {
     id: 'dessert-firni',
     name: 'Clay-Pot Saffron Firni',
+    banglaName: 'ফিরনি',
     category: 'Desserts & Drinks',
     price: 240,
     description:
-      'Slow-reduced milk and crushed fragrant rice set chilled inside unglazed terracotta cups with pistachios and rose petals.',
+      'Slow-reduced milk and crushed fragrant rice set chilled inside unglazed terracotta cups with pistachios, saffron strands, and dried rose petals.',
     isVegetarian: true,
+    isPopular: true,
     servingNote: 'Chilled pot',
+    image: SITE_IMAGES.saffronFirni.src,
+    mobileImage: SITE_IMAGES.saffronFirni.mobileSrc,
+    imageAlt: 'Clay-pot Saffron Firni topped with pistachios and rose petals beside golden mango lassi',
   },
   {
     id: 'dessert-shahi-tukda',

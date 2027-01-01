@@ -7,14 +7,17 @@ import { SectionHeading } from './SectionHeading';
 
 export function GallerySection() {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const [direction, setDirection] = useState(1);
 
   const close = useCallback(() => setActiveIndex(null), []);
   const goPrev = useCallback(() => {
+    setDirection(-1);
     setActiveIndex((idx) =>
       idx === null ? null : (idx - 1 + GALLERY_ITEMS.length) % GALLERY_ITEMS.length,
     );
   }, []);
   const goNext = useCallback(() => {
+    setDirection(1);
     setActiveIndex((idx) => (idx === null ? null : (idx + 1) % GALLERY_ITEMS.length));
   }, []);
 
@@ -38,14 +41,14 @@ export function GallerySection() {
   return (
     <section
       id="gallery"
-      className="py-20 sm:py-28 lg:py-32 bg-[#EFE7D4]/55 dark:bg-[#0f2419] border-b border-[#123524]/10 dark:border-[#F5EFE0]/10"
+      className="py-24 sm:py-32 lg:py-36 bg-[#EFE7D4]/55 dark:bg-[#0f2419] border-b border-[#123524]/10 dark:border-[#F5EFE0]/10"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14">
           <SectionHeading
             kicker="Gallery"
             title="Inside the kitchen & dining room."
-            description="Select any photograph to open the full-screen viewer. Use left and right arrow keys or Escape to navigate."
+            description="Select any of our 10 photographs to open the full-screen viewer. Use arrow keys or Escape to navigate."
           />
         </div>
 
@@ -57,18 +60,22 @@ export function GallerySection() {
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 'some' }}
-              transition={{ duration: 0.55, delay: (idx % 3) * 0.08, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.55, delay: (idx % 3) * 0.07, ease: [0.16, 1, 0.3, 1] }}
               className="break-inside-avoid group"
             >
               <button
                 type="button"
-                onClick={() => setActiveIndex(idx)}
+                onClick={() => {
+                  setDirection(1);
+                  setActiveIndex(idx);
+                }}
                 aria-label={`View larger photograph: ${item.title}`}
                 className="relative block w-full overflow-hidden rounded-2xl bg-[#123524]/10 dark:bg-[#163325] text-left cursor-pointer"
               >
                 <div className={`w-full ${item.aspectClass} overflow-hidden`}>
                   <SafeImage
                     src={item.src}
+                    mobileSrc={item.mobileSrc}
                     alt={item.alt}
                     fallbackLabel={item.title}
                     className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
@@ -123,7 +130,7 @@ export function GallerySection() {
 
             {/* Center image + prev/next controls */}
             <div
-              className="relative flex-1 flex items-center justify-center my-4 min-h-0"
+              className="relative flex-1 flex items-center justify-center my-4 min-h-0 overflow-hidden"
               onClick={(e) => e.stopPropagation()}
             >
               <button
@@ -135,21 +142,24 @@ export function GallerySection() {
                 <ChevronLeft className="w-6 h-6" aria-hidden="true" />
               </button>
 
-              <motion.div
-                key={activeItem.id}
-                initial={{ opacity: 0, scale: 0.96 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                className="max-w-5xl max-h-[72vh] w-full flex items-center justify-center"
-              >
-                <SafeImage
-                  src={activeItem.src}
-                  alt={activeItem.alt}
-                  fallbackLabel={activeItem.title}
-                  className="max-h-[72vh] w-auto max-w-full object-contain rounded-xl shadow-2xl"
-                />
-              </motion.div>
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={activeItem.id}
+                  initial={{ opacity: 0, x: direction * 36, scale: 0.97 }}
+                  animate={{ opacity: 1, x: 0, scale: 1 }}
+                  exit={{ opacity: 0, x: direction * -36, scale: 0.97 }}
+                  transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                  className="max-w-5xl max-h-[72vh] w-full flex items-center justify-center"
+                >
+                  <SafeImage
+                    src={activeItem.src}
+                    mobileSrc={activeItem.mobileSrc}
+                    alt={activeItem.alt}
+                    fallbackLabel={activeItem.title}
+                    className="max-h-[72vh] w-auto max-w-full object-contain rounded-xl shadow-2xl"
+                  />
+                </motion.div>
+              </AnimatePresence>
 
               <button
                 type="button"

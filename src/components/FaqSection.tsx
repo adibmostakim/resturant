@@ -10,7 +10,7 @@ export function FaqSection() {
   return (
     <section
       id="faq"
-      className="py-20 sm:py-28 bg-[#EFE7D4]/55 dark:bg-[#0f2419] border-b border-[#123524]/10 dark:border-[#F5EFE0]/10"
+      className="py-24 sm:py-32 editorial-texture border-b border-[#123524]/10 dark:border-[#F5EFE0]/10"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
         <div className="lg:col-span-5">
@@ -47,11 +47,10 @@ export function FaqSection() {
                   {isOpen && (
                     <motion.div
                       id={`faq-panel-${item.id}`}
-                      initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: 'auto' }}
-                      exit={{ opacity: 0, height: 0 }}
-                      transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                      className="overflow-hidden"
+                      initial={{ opacity: 0, y: -6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -4 }}
+                      transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
                     >
                       <p className="pb-5 text-sm sm:text-[15px] leading-relaxed text-[#4C5952] dark:text-[#C8C3B3] max-w-[64ch]">
                         {item.answer}

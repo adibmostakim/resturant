@@ -1,8 +1,9 @@
-import { MENU_IMAGES } from './menu';
+import { SITE_IMAGES } from './menu';
 
 export interface GalleryItem {
   id: string;
   src: string;
+  mobileSrc: string;
   alt: string;
   title: string;
   caption: string;
@@ -25,10 +26,35 @@ export interface FaqItem {
   answer: string;
 }
 
+export const HERO_SLIDES = [
+  {
+    id: 'hero-1',
+    src: SITE_IMAGES.heroFeast.src,
+    mobileSrc: SITE_IMAGES.heroFeast.mobileSrc,
+    alt: 'Candlelit family feast at Spice Garden with steaming Kacchi Biryani in a brass handi',
+    label: 'Evening Handi Feast',
+  },
+  {
+    id: 'hero-2',
+    src: SITE_IMAGES.kacchi.src,
+    mobileSrc: SITE_IMAGES.kacchi.mobileSrc,
+    alt: 'Close-up of authentic Old Dhaka Mutton Kacchi Biryani with saffron basmati and crispy birista',
+    label: 'Old Dhaka Kacchi',
+  },
+  {
+    id: 'hero-3',
+    src: SITE_IMAGES.courtyard.src,
+    mobileSrc: SITE_IMAGES.courtyard.mobileSrc,
+    alt: 'Twilight courtyard veranda lit by brass lanterns overlooking lush greenery in Gulshan-2',
+    label: 'Courtyard Veranda',
+  },
+];
+
 export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: 'gallery-feast',
-    src: MENU_IMAGES.hero,
+    src: SITE_IMAGES.heroFeast.src,
+    mobileSrc: SITE_IMAGES.heroFeast.mobileSrc,
     alt: 'Candlelit family feast table with steaming brass handi of Kacchi Biryani, copper curry bowls, and fresh naan',
     title: 'Evening Family Table',
     caption: 'Weekend handi service laid out for sharing under candlelight.',
@@ -36,42 +62,83 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'gallery-kebab',
-    src: MENU_IMAGES.kebabPlatter,
+    src: SITE_IMAGES.kebabPlatter.src,
+    mobileSrc: SITE_IMAGES.kebabPlatter.mobileSrc,
     alt: 'Charcoal-grilled tandoori platter with chicken tikka skewers, seekh kebabs, and lamb chops',
     title: 'Straight from the Charcoal Grill',
     caption: 'Chicken tikka, mutton seekh kebabs, and spiced lamb chops with mint chutney.',
     aspectClass: 'aspect-[3/4]',
   },
   {
+    id: 'gallery-courtyard',
+    src: SITE_IMAGES.courtyard.src,
+    mobileSrc: SITE_IMAGES.courtyard.mobileSrc,
+    alt: 'Lantern-lit garden veranda at twilight with teak tables and arched doors',
+    title: 'Twilight Veranda',
+    caption: 'Brass lanterns and lush garden breezes along our open veranda.',
+    aspectClass: 'aspect-[16/10]',
+  },
+  {
+    id: 'gallery-kala-bhuna',
+    src: SITE_IMAGES.kalaBhuna.src,
+    mobileSrc: SITE_IMAGES.kalaBhuna.mobileSrc,
+    alt: 'Chattogram Beef Kala Bhuna garnished with ginger juliennes and dried red chilies',
+    title: 'Beef Kala Bhuna',
+    caption: 'Slow-seared with eighteen roasted spices until mahogany and tender.',
+    aspectClass: 'aspect-[4/3]',
+  },
+  {
     id: 'gallery-room',
-    src: MENU_IMAGES.diningRoom,
+    src: SITE_IMAGES.diningRoom.src,
+    mobileSrc: SITE_IMAGES.diningRoom.mobileSrc,
     alt: 'Spice Garden dining room with emerald limewash walls, teak tables, brass pendants, and garden arches',
     title: 'The Courtyard Dining Room',
     caption: 'Afternoon light across deep green plaster, cane chairs, and teak tables.',
     aspectClass: 'aspect-[4/3]',
   },
   {
+    id: 'gallery-chingri',
+    src: SITE_IMAGES.chingriMalai.src,
+    mobileSrc: SITE_IMAGES.chingriMalai.mobileSrc,
+    alt: 'Bagda Chingri Malai Curry with golden tiger prawns in coconut cream sauce',
+    title: 'Chingri Malai Curry',
+    caption: 'Tiger prawns gently simmered in freshly pressed coconut milk and green cardamom.',
+    aspectClass: 'aspect-[4/3]',
+  },
+  {
+    id: 'gallery-dal',
+    src: SITE_IMAGES.dalMakhani.src,
+    mobileSrc: SITE_IMAGES.dalMakhani.mobileSrc,
+    alt: 'Slow-simmered Dal Makhani with cream swirl next to flaky laccha paratha',
+    title: '24-Hour Dal Makhani',
+    caption: 'Overnight black lentils served with warm layered laccha paratha.',
+    aspectClass: 'aspect-[4/3]',
+  },
+  {
     id: 'gallery-shorshe',
-    src: MENU_IMAGES.shorsheIlish,
+    src: SITE_IMAGES.shorsheIlish.src,
+    mobileSrc: SITE_IMAGES.shorsheIlish.mobileSrc,
     alt: 'Bengali Shorshe Ilish served in a dark clay bowl next to fluffy steamed chinigura rice',
     title: 'Padma Shorshe Ilish',
     caption: 'Freshly stone-ground mustard gravy poured over tender Hilsa steaks.',
     aspectClass: 'aspect-[4/3]',
   },
   {
-    id: 'gallery-kacchi',
-    src: MENU_IMAGES.kacchi,
-    alt: 'Close-up of steaming Old Dhaka Kacchi Biryani in a copper handi pot',
-    title: 'Saffron Kacchi Handi',
-    caption: 'Slow-cooked mutton sealed beneath fragrant basmati and caramelized potato.',
+    id: 'gallery-paneer',
+    src: SITE_IMAGES.paneerTikka.src,
+    mobileSrc: SITE_IMAGES.paneerTikka.mobileSrc,
+    alt: 'Charred Malai Paneer Tikka skewers with roasted bell peppers and mint chutney',
+    title: 'Malai Paneer Tikka',
+    caption: 'Blistered over live charcoal inside the clay tandoor.',
     aspectClass: 'aspect-[4/3]',
   },
   {
-    id: 'gallery-butter-chicken',
-    src: MENU_IMAGES.butterChicken,
-    alt: 'Old Delhi Murgh Makhani in a matte ceramic bowl paired with blistered garlic naan',
-    title: 'Murgh Makhani & Garlic Naan',
-    caption: 'Velvety tomato-cashew curry paired with ghee-brushed tandoori bread.',
+    id: 'gallery-firni',
+    src: SITE_IMAGES.saffronFirni.src,
+    mobileSrc: SITE_IMAGES.saffronFirni.mobileSrc,
+    alt: 'Clay-pot Saffron Firni garnished with rose petals and pistachios alongside mango lassi',
+    title: 'Saffron Firni & Mango Lassi',
+    caption: 'Chilled terracotta rice pudding with Rajshahi mango lassi.',
     aspectClass: 'aspect-[4/3]',
   },
 ];

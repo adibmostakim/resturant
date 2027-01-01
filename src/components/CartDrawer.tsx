@@ -5,6 +5,7 @@ import { RESTAURANT_CONFIG } from '../config/restaurant';
 import type { CartItem } from '../hooks/useCart';
 import { formatBDT } from '../utils/format';
 import { buildOrderWhatsAppMessage, buildWhatsAppUrl } from '../utils/whatsapp';
+import { AnimatedCurrency } from './AnimatedCurrency';
 
 interface CartDrawerProps {
   isOpen: boolean;
@@ -302,7 +303,7 @@ export function CartDrawer({
                 <div className="space-y-1.5 text-sm">
                   <div className="flex justify-between text-[#4C5952] dark:text-[#C8C3B3]">
                     <span>Subtotal</span>
-                    <span className="tabular-nums">{formatBDT(subtotal)}</span>
+                    <AnimatedCurrency value={subtotal} className="tabular-nums" />
                   </div>
                   {fulfillment === 'delivery' && (
                     <div className="flex justify-between text-[#4C5952] dark:text-[#C8C3B3]">
@@ -314,7 +315,7 @@ export function CartDrawer({
                   )}
                   <div className="flex justify-between font-semibold text-base text-[#123524] dark:text-[#F5EFE0] pt-1.5 border-t border-[#123524]/10 dark:border-[#F5EFE0]/10">
                     <span>Estimated total</span>
-                    <span className="tabular-nums">{formatBDT(total)}</span>
+                    <AnimatedCurrency value={total} className="tabular-nums" />
                   </div>
                 </div>
 

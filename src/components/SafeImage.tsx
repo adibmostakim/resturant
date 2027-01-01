@@ -3,6 +3,7 @@ import { UtensilsCrossed } from 'lucide-react';
 
 interface SafeImageProps {
   src: string;
+  mobileSrc?: string;
   alt: string;
   className?: string;
   loading?: 'lazy' | 'eager';
@@ -12,6 +13,7 @@ interface SafeImageProps {
 
 export function SafeImage({
   src,
+  mobileSrc,
   alt,
   className = 'w-full h-full object-cover',
   loading = 'lazy',
@@ -36,14 +38,17 @@ export function SafeImage({
   }
 
   return (
-    <img
-      src={src}
-      alt={alt}
-      loading={priority ? 'eager' : loading}
-      decoding={priority ? 'sync' : 'async'}
-      referrerPolicy="no-referrer"
-      onError={() => setFailed(true)}
-      className={className}
-    />
+    <picture className="block w-full h-full">
+      {mobileSrc && <source media="(max-width: 640px)" srcSet={mobileSrc} type="image/webp" />}
+      <img
+        src={src}
+        alt={alt}
+        loading={priority ? 'eager' : loading}
+        decoding={priority ? 'sync' : 'async'}
+        referrerPolicy="no-referrer"
+        onError={() => setFailed(true)}
+        className={className}
+      />
+    </picture>
   );
 }
