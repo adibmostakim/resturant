@@ -71,6 +71,28 @@ export function useCart() {
     });
   }, []);
 
+  const addMultiple = useCallback((entries: { dish: MenuItem; quantity: number }[]) => {
+    setItems((prev) => {
+      const map = new Map(prev.map((i) => [i.id, { ...i }]));
+      for (const { dish, quantity } of entries) {
+        const safeQty = Math.max(1, Math.min(99, Math.round(quantity)));
+        const existing = map.get(dish.id);
+        if (existing) {
+          existing.quantity = Math.min(99, existing.quantity + safeQty);
+        } else {
+          map.set(dish.id, {
+            id: dish.id,
+            name: dish.name,
+            price: dish.price,
+            quantity: safeQty,
+            image: dish.image,
+          });
+        }
+      }
+      return [...map.values()];
+    });
+  }, []);
+
   const updateQuantity = useCallback((id: string, delta: number) => {
     setItems((prev) =>
       prev
@@ -120,6 +142,7 @@ export function useCart() {
     fulfillment,
     setFulfillment,
     addItem,
+    addMultiple,
     updateQuantity,
     removeItem,
     clearCart,

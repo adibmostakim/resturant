@@ -1,4 +1,4 @@
-import { useEffect, useState, type RefObject } from 'react';
+import { useEffect, useState, type MouseEvent, type RefObject } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, Moon, ShoppingBag, Sun, X } from 'lucide-react';
 import { RESTAURANT_CONFIG } from '../config/restaurant';
@@ -6,7 +6,7 @@ import type { Theme } from '../hooks/useTheme';
 
 interface HeaderProps {
   theme: Theme;
-  onToggleTheme: () => void;
+  onToggleTheme: (event?: MouseEvent<HTMLButtonElement>) => void;
   cartCount: number;
   onOpenCart: () => void;
   cartButtonRef: RefObject<HTMLButtonElement | null>;
@@ -20,6 +20,18 @@ const NAV_LINKS = [
   { href: '#reserve', id: 'reserve', label: 'Reserve' },
 ];
 
+/** Ordered document sections used for exact scroll-spy mapping */
+const TRACKED_SECTIONS = [
+  { id: 'about', navId: 'about' },
+  { id: 'specials', navId: 'specials' },
+  { id: 'menu', navId: 'menu' },
+  { id: 'gallery', navId: 'gallery' },
+  { id: 'reviews', navId: 'gallery' },
+  { id: 'reserve', navId: 'reserve' },
+  { id: 'faq', navId: 'reserve' },
+  { id: 'contact', navId: 'reserve' },
+];
+
 export function Header({
   theme,
   onToggleTheme,
@@ -31,44 +43,55 @@ export function Header({
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>('');
 
+  // Rock-solid bounding-rect scroll-spy so tall sections like #menu stay highlighted throughout
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 40);
-      if (window.scrollY < 260) {
-        setActiveSection('');
-      }
-    };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+    let rafId = 0;
 
-  // Scroll-spy using IntersectionObserver to highlight current section in view
-  useEffect(() => {
-    const sectionIds = NAV_LINKS.map((l) => l.id);
-    const elements = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null);
+    const computeActive = () => {
+      const scrollY = window.scrollY;
+      setScrolled(scrollY > 40);
 
-    if (elements.length === 0) return;
+      // Anchor line slightly below sticky header + sticky menu tabs
+      const anchorY = 160;
+      let current = '';
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]?.target.id) {
-          setActiveSection(visible[0].target.id);
+      for (const sec of TRACKED_SECTIONS) {
+        const el = document.getElementById(sec.id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= anchorY && rect.bottom > anchorY) {
+          current = sec.navId;
+          break;
         }
-      },
-      {
-        rootMargin: '-28% 0px -55% 0px',
-        threshold: [0.05, 0.2, 0.45, 0.7],
-      },
-    );
+      }
 
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+      // If scrolled near the very bottom of the page, highlight final nav item
+      if (
+        !current &&
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 80
+      ) {
+        current = 'reserve';
+      }
+
+      setActiveSection(current);
+    };
+
+    const schedule = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        computeActive();
+      });
+    };
+
+    computeActive();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
   }, []);
 
   useEffect(() => {
@@ -157,11 +180,8 @@ export function Header({
               )}
             </button>
 
-            <motion.button
+            <button
               ref={cartButtonRef}
-              key={cartCount}
-              animate={cartCount > 0 ? { scale: [1, 1.07, 1] } : undefined}
-              transition={{ duration: 0.28 }}
               type="button"
               onClick={onOpenCart}
               aria-label={`Open order cart (${cartCount} ${cartCount === 1 ? 'item' : 'items'})`}
@@ -174,9 +194,17 @@ export function Header({
               <ShoppingBag className="w-4 h-4 shrink-0" strokeWidth={1.9} aria-hidden="true" />
               <span>Order</span>
               {cartCount > 0 && (
-                <span className="tabular-nums text-xs font-semibold">({cartCount})</span>
+                <motion.span
+                  key={cartCount}
+                  initial={{ scale: 0.6, opacity: 0.7 }}
+                  animate={{ scale: [0.6, 1.32, 1], opacity: 1 }}
+                  transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
+                  className="inline-block tabular-nums text-xs font-semibold"
+                >
+                  ({cartCount})
+                </motion.span>
               )}
-            </motion.button>
+            </button>
 
             <button
               type="button"
