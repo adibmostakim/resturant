@@ -1,0 +1,6 @@
+{
+  "name": "Spice Garden",
+  "description": "Bangladeshi & Indian family dining in Dhaka. Explore our seasonal menu, chef's specials, gallery, reservations, and WhatsApp ordering.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

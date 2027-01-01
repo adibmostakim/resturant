@@ -1,0 +1,72 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-forest: #123524;
+  --color-forest-deep: #0b2217;
+  --color-forest-soft: #1a4731;
+  --color-cream: #f7f1e3;
+  --color-cream-surface: #efe7d4;
+  --color-gold: #c9a227;
+  --color-gold-deep: #9e7d14;
+  --color-ink: #1a241f;
+  --color-ink-muted: #4c5952;
+  --font-display: "Playfair Display", Georgia, Cambria, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+body {
+  background-color: #f7f1e3;
+  color: #1a241f;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html.dark body {
+  background-color: #0b1b13;
+  color: #f5efe0;
+}
+
+/* Subtle paper grain texture using pure CSS radial dots — zero external requests */
+.editorial-texture {
+  background-image:
+    radial-gradient(rgba(18, 53, 36, 0.045) 1px, transparent 1px),
+    radial-gradient(rgba(201, 162, 39, 0.03) 1px, transparent 1px);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+}
+
+html.dark .editorial-texture {
+  background-image:
+    radial-gradient(rgba(247, 241, 227, 0.035) 1px, transparent 1px),
+    radial-gradient(rgba(201, 162, 39, 0.035) 1px, transparent 1px);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Focus visibility for full keyboard accessibility */
+:focus-visible {
+  outline: 2px solid #c9a227;
+  outline-offset: 2px;
+}
